@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Women's Safety & SOS Portal</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #fff5f7; margin: 0; padding: 20px; color: #1f2937; }
+        .container { max-width: 800px; margin: auto; }
+        header { background: #be123c; color: white; padding: 20px; border-radius: 10px; text-align: center; }
+        .alert { background: #fef08a; border-left: 5px solid #ca8a04; padding: 12px; margin: 15px 0; font-weight: bold; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-top: 20px; }
+        .sos-btn { width: 100%; padding: 18px; font-size: 20px; font-weight: bold; background: #e11d48; color: white; border: none; border-radius: 8px; cursor: pointer; }
+        .sos-btn:hover { background: #9f1239; }
+        .helplines { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .badge { background: #ffe4e6; color: #9f1239; padding: 8px 14px; border-radius: 6px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; }
+        .submit-btn { background: #1e293b; color: white; padding: 10px 18px; border: none; border-radius: 6px; cursor: pointer; }
+        .log-item { border-bottom: 1px solid #e5e7eb; padding: 10px 0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Women's Safety & Emergency SOS Portal</h1>
+        <p>Rapid Assistance, Verified Helplines & Incident Logging</p>
+    </header>
+
+    {% if alert_msg %}
+    <div class="alert">{{ alert_msg }}</div>
+    {% endif %}
+
+    <div class="card">
+        <form method="POST">
+            <input type="hidden" name="action" value="sos">
+            <button type="submit" class="sos-btn">TRIGGER INSTANT SOS ALERT</button>
+        </form>
+        <div class="helplines">
+            <span class="badge">National Emergency: 112</span>
+            <span class="badge">Women Helpline: 1090 / 181</span>
+            <span class="badge">Police: 100</span>
+            <span class="badge">Ambulance: 108</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Report an Unsafe Area or Incident</h2>
+        <form method="POST">
+            <input type="hidden" name="action" value="report">
+            <input type="text" name="location" placeholder="Location / Landmark" required>
+            <textarea name="description" rows="3" placeholder="Describe the incident..." required></textarea>
+            <button type="submit" class="submit-btn">Submit Report</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Recent Safety Logs</h2>
+        {% for item in incidents %}
+            <div class="log-item">
+                <strong>[{{ item.type }}]</strong> - {{ item.location }} <small>({{ item.time }})</small>
+                <p>{{ item.description }}</p>
+            </div>
+        {% else %}
+            <p>No incidents reported yet.</p>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
